@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>PROJECT_NAME — Progress Report</title>
+<style>
+@page {
+  size: A4;
+  margin: 18mm 16mm 22mm 16mm;
+  @bottom-center { content: "COMPANY_NAME — Confidential"; font-size: 7pt; color: #94a3b8; }
+  @bottom-right { content: counter(page); font-size: 7pt; color: #94a3b8; }
+}
+@page :first {
+  margin: 0;
+  @bottom-center { content: none; }
+  @bottom-right { content: none; }
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; font-size: 10pt; color: #1e293b; background: #ffffff; line-height: 1.6; }
+h1 { font-size: 26pt; font-weight: 700; letter-spacing: -0.03em; color: #0f172a; }
+h2 { font-size: 17pt; font-weight: 700; color: #0369a1; margin-bottom: 12px; letter-spacing: -0.02em; page-break-after: avoid; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 700; color: #0f172a; margin-bottom: 6px; margin-top: 16px; }
+p { margin-bottom: 8px; color: #475569; }
+strong { color: #0f172a; }
+.page-break { page-break-before: always; }
+.avoid-break { page-break-inside: avoid; }
+
+.cover {
+  width: 210mm; height: 297mm;
+  background: linear-gradient(160deg, #0c1929 0%, #0f172a 50%, #1e293b 100%);
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+}
+.cover-logo { font-size: 12pt; font-weight: 700; letter-spacing: 0.2em; color: #06b6d4; text-transform: uppercase; margin-bottom: 40px; }
+.cover h1 { font-size: 34pt; color: #f1f5f9; margin-bottom: 10px; }
+.cover-sub { font-size: 13pt; color: #94a3b8; margin-bottom: 50px; }
+.cover-line { width: 60px; height: 3px; background: #06b6d4; margin: 0 auto 30px; border-radius: 2px; }
+.cover-meta { font-size: 10pt; color: #94a3b8; line-height: 2.2; }
+.cover-meta b { color: #cbd5e1; }
+.cover-badge { display: inline-block; background: rgba(6,182,212,0.15); border: 1px solid rgba(6,182,212,0.3); border-radius: 20px; padding: 6px 20px; font-size: 9pt; color: #06b6d4; margin-top: 24px; }
+
+.stat-row { display: flex; gap: 10px; margin: 16px 0; }
+.stat-card { flex: 1; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 3px solid #0ea5e9; border-radius: 6px; padding: 14px; page-break-inside: avoid; }
+.stat-value { font-size: 22pt; font-weight: 700; color: #0f172a; }
+.stat-label { font-size: 7.5pt; color: #64748b; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 10px 0; page-break-inside: avoid; }
+th { background: #f1f5f9; color: #475569; text-transform: uppercase; font-size: 7.5pt; letter-spacing: 0.06em; padding: 8px 10px; text-align: left; border-bottom: 2px solid #e2e8f0; font-weight: 700; }
+td { padding: 7px 10px; border-bottom: 1px solid #f1f5f9; color: #334155; }
+
+.badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 7pt; font-weight: 700; }
+.badge-green { background: #dcfce7; color: #166534; }
+.badge-cyan { background: #cffafe; color: #155e75; }
+.badge-blue { background: #dbeafe; color: #1e40af; }
+.badge-grey { background: #f1f5f9; color: #64748b; }
+
+.card-grid { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.feature-card { width: 48%; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; page-break-inside: avoid; }
+.feature-icon { width: 28px; height: 28px; border-radius: 6px; display: inline-block; text-align: center; line-height: 28px; font-size: 13pt; margin-bottom: 8px; }
+.feature-title { font-size: 10.5pt; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+.feature-desc { font-size: 8pt; color: #64748b; line-height: 1.5; }
+.feature-metrics { margin-top: 10px; display: flex; gap: 14px; }
+.fm { font-size: 7.5pt; color: #64748b; }
+.fm b { font-size: 12pt; display: block; color: #0f172a; }
+
+.screenshot-container { margin: 14px 0; page-break-inside: avoid; text-align: center; }
+.screenshot-container img { width: 100%; border-radius: 6px; border: 2px solid #e2e8f0; }
+.caption { font-size: 8pt; color: #94a3b8; text-align: center; margin-top: 6px; }
+
+.progress-track { height: 10px; background: #f1f5f9; border-radius: 5px; margin: 4px 0; overflow: hidden; }
+.pf-green { height: 100%; border-radius: 5px; background: #10b981; }
+.pf-cyan { height: 100%; border-radius: 5px; background: #0ea5e9; }
+
+.phase-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.phase-label { width: 65px; font-size: 9pt; font-weight: 700; color: #0f172a; }
+.phase-bar { flex: 1; }
+.phase-pct { width: 40px; text-align: right; font-size: 9pt; font-weight: 700; }
+
+.check { list-style: none; padding: 0; }
+.check li { padding: 3px 0 3px 22px; font-size: 8.5pt; color: #334155; position: relative; }
+.check li::before { content: '\2713'; position: absolute; left: 0; color: #10b981; font-weight: 700; font-size: 10pt; }
+
+.two-col { display: flex; gap: 20px; }
+.two-col > div { flex: 1; }
+
+.sec-layer { display: flex; align-items: center; gap: 10px; padding: 8px 12px; margin: 4px 0; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; page-break-inside: avoid; }
+.sec-num { width: 24px; height: 24px; border-radius: 50%; background: #0ea5e9; color: white; font-size: 9pt; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.sec-title { font-size: 9pt; font-weight: 700; color: #0f172a; }
+.sec-desc { font-size: 7.5pt; color: #64748b; }
+
+.back-cover { height: 260mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: #0f172a; }
+
+.bar-chart { margin: 8px 0; }
+.bar-row { display: flex; align-items: center; gap: 8px; margin: 5px 0; }
+.bar-label { width: 75px; text-align: right; font-size: 8pt; color: #64748b; }
+.bar-track { flex: 1; height: 18px; background: #f1f5f9; border-radius: 4px; overflow: hidden; position: relative; }
+.bar-fill { height: 100%; border-radius: 4px; }
+.bar-val { position: absolute; right: 8px; top: 2px; font-size: 8pt; font-weight: 700; color: #0f172a; }
+
+.mini-stat { display: flex; gap: 10px; margin: 10px 0; }
+.mini-box { flex: 1; text-align: center; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px; }
+.mini-box b { font-size: 16pt; color: #0f172a; display: block; }
+.mini-box span { font-size: 7pt; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover">
+  <div class="cover-logo">COMPANY_NAME</div>
+  <h1>REPORT_TITLE</h1>
+  <p class="cover-sub">SUBTITLE</p>
+  <div class="cover-line"></div>
+  <div class="cover-meta">
+    <b>Date:</b> DATE<br/>
+    <b>Author:</b> AUTHOR<br/>
+    <b>Branch:</b> BRANCH
+  </div>
+  <div class="cover-badge">VERSION — MILESTONE</div>
+</div>
+
+<!-- SECTION TEMPLATE: Copy this block for each new section -->
+<div class="page-break">
+  <h2>1. Section Title</h2>
+  <p>Section content goes here.</p>
+</div>
+
+</body>
+</html>
