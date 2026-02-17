@@ -1,15 +1,6 @@
 ---
 name: progress-report
-description: >
-  Generate polished, stakeholder-ready progress reports as PDF documents.
-  Automatically gathers project metrics (LOC, files, tests, commits, tables),
-  takes live dashboard screenshots via agent-browser, builds a styled HTML report,
-  and converts to PDF. Supports three report scopes: (1) full project report covering
-  all phases and architecture, (2) feature/phase report focused on current branch work,
-  (3) sprint/weekly report summarizing recent activity. Use when the user asks for:
-  "progress report", "stakeholder report", "project status PDF", "engineering summary",
-  "create a report", "generate a PDF report", "feature report", "sprint summary",
-  "what have we built", or any request to document project progress as a deliverable.
+description: 'Generate polished, stakeholder-ready progress reports as PDF documents. Automatically gathers project metrics (LOC, files, tests, commits, tables), takes live dashboard screenshots via agent-browser, builds a styled HTML report, and converts to PDF. Supports three report scopes: (1) full project report covering all phases and architecture, (2) feature/phase report focused on current branch work, (3) sprint/weekly report summarizing recent activity. Use when the user asks for: "progress report", "stakeholder report", "project status PDF", "engineering summary", "create a report", "generate a PDF report", "feature report", "sprint summary", "what have we built", or any request to document project progress as a deliverable.'
 ---
 
 # Progress Report Generator
@@ -117,9 +108,21 @@ Copy the CSS template from [assets/report-template.html](assets/report-template.
 - **Page breaks**: `page-break-before: always` between sections, `page-break-inside: avoid` on cards/tables/screenshots
 - **Relative image paths**: `screenshots/name.png`
 
+### Design System
+
+The template includes a 6-color brand system documented at the top of the CSS. To adapt to a project's branding, check `CLAUDE.md`, `tailwind.config`, or `globals.css` for brand colors and replace the 6 hex values throughout.
+
 ### Section Reference
 
-See [references/sections-guide.md](references/sections-guide.md) for complete HTML snippets for every component: stat cards, progress bars, feature cards, tables, checkmark lists, screenshot containers, bar charts, numbered layers, badges, two-column layouts, cover page, and back cover.
+See [references/sections-guide.md](references/sections-guide.md) for copy-paste HTML snippets for all 20 components:
+
+**Layout & Structure:** Cover page, section headers, back cover, page breaks, two/three-column layouts
+**Data Display:** KPI row (hero numbers), stat cards (4 variants), tables (dark/light header), mini stat boxes
+**Visualization:** Bar charts, donut charts (CSS conic-gradient), progress bars, badges (7 colors)
+**Content:** Feature cards (2-col grid with icons), checkmark lists, numbered layers, callout boxes
+**Narrative:** Timeline (with done/pending states), comparison cards (before/after), screenshots with captions
+
+Read the sections-guide when building the HTML. It includes a color palette reference table and icon/entity combos.
 
 ### Sections by Scope
 
